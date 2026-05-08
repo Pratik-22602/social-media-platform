@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users,/api/users/**
+          filters:
+            - StripPrefix=1
+        - id: post-service
+          uri: lb://post-service
+          predicates:
+            - Path=/api/posts,/api/posts/**
+          filters:
+            - StripPrefix=1
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications,/api/notifications/**
+          filters:
+            - StripPrefix=1
+        - id: chat-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/chat,/api/chat/**,/ws,/ws/**
+          filters:
+            - StripPrefix=1
+        - id: media-service
+          uri: lb://media-service
+          predicates:
+            - Path=/api/media,/api/media/**
+          filters:
+            - StripPrefix=1
+        - id: analytics-service
+          uri: lb://analytics-service
+          predicates:
+            - Path=/api/analytics,/api/analytics/**
+          filters:
+            - StripPrefix=1
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+  main:
+    web-application-type: reactive
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      backendServices:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus

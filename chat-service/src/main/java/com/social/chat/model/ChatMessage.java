@@ -1,0 +1,38 @@
+package com.social.chat.model;
+
+import java.time.Instant;
+
+public class ChatMessage {
+    private String from;
+    private String to;
+    private String content;
+    private Instant timestamp = Instant.now();
+
+    public String getFrom() {
+        return from;
+    }
+
+    public void setFrom(String from) {
+        this.from = from;
+    }
+
+    public String getTo() {
+        return to;
+    }
+
+    public void setTo(String to) {
+        this.to = to;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public Instant getTimestamp() {
+        return timestamp;
+    }
+}

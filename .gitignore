@@ -1,0 +1,20 @@
+# Node
+frontend/node_modules/
+frontend/build/
+
+# Java
+**/target/
+**/.mvn/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

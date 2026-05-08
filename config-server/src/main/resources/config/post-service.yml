@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: post-service
+
+app:
+  exchange: social-media.exchange
+  routing-key: post.created
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
